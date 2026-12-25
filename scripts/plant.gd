@@ -2,7 +2,7 @@ extends Area2D
 
 var plant_growing
 var is_watered
-var plot_empty
+var plot_empty = true
 
 var plant
 var grow_time
@@ -33,7 +33,6 @@ func _click_detection():
 		if $CollisionShape2D.shape.get_rect().has_point($CollisionShape2D.to_local(get_global_mouse_position())):
 			_clicked()
 
-
 func _clicked():
 	match Global.current_action:
 		Global.ActionSelected.NONE:
@@ -58,11 +57,36 @@ func _plant():
 			Global.PlantType.PUMPKIN:
 				_plant_setup("pumpkin", 1, Global.PlantPrice.PUMPKIN)
 
+func _sell():
+	if plot_empty:
+		return
+	
+	var money_debuff = 0
+	
+	if not plant_growing:
+		
+		match plant:
+			Global.PlantType.CARROT:
+				Global.add_money(int(Global.PlantSell.CARROT * money_debuff))
+			Global.PlantType.STRAWBERRY:
+				Global.add_money(int(Global.PlantSell.STRAWBERRY * money_debuff))
+			Global.PlantType.BLUEBERRY: 
+				Global.add_money(int(Global.PlantSell.BLUEBERRY * money_debuff))
+			Global.PlantType.PUMPKIN: 
+				Global.add_money(int(Global.PlantSell.PUMPKIN * money_debuff))
+			_:
+				print("Invalid plant")
+		$Plant.hide()
+		$PlantTimer.stop()
+		plot_empty = true
+	else:
+		print("You harvested to early for anything")
+
 func _plant_setup(animation_name: String, time: float, cost: int):
 	if Global.money >= cost:
 		plant_growing = true
 		plot_empty = false
-		time = grow_time
+		grow_time = time
 		$Plant.show()
 		$PlantTimer.start(grow_time)
 		$Plant.animation = animation_name
@@ -70,7 +94,8 @@ func _plant_setup(animation_name: String, time: float, cost: int):
 	else:
 		print("You do not have enough money")
 
-func _on_plant_timer() -> void:
+func _on_plant_timer_timeout() -> void:
+	print("timeout")
 	if $Plant.frame <= 1:
 		if is_watered:
 			$Plant.frame += 1

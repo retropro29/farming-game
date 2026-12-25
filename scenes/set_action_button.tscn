@@ -1,12 +1,32 @@
 [gd_scene format=3 uid="uid://ddghdvuwlpemp"]
 
+[ext_resource type="Texture2D" uid="uid://cgta0esaxucmd" path="res://assets/images/button_frame.png" id="1_0b88w"]
 [ext_resource type="Script" uid="uid://dded63l6tk5tn" path="res://scripts/set_action_button.gd" id="1_hyxj3"]
 
-[node name="SetActionButton" type="Button" unique_id=1572331424]
+[node name="SetActionButton" type="TextureButton" unique_id=612405766]
 offset_right = 8.0
 offset_bottom = 8.0
+scale = Vector2(0.85, 0.85)
+texture_normal = ExtResource("1_0b88w")
 script = ExtResource("1_hyxj3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1036278002]
+scale = Vector2(0.75, 0.75)
+centered = false
+offset = Vector2(2, 2)
+
+[node name="Panel" type="Panel" parent="." unique_id=1801916850]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.0625
+anchor_top = -0.0625
+anchor_right = 1.0625
+anchor_bottom = 1.0625
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -1,4 +1,4 @@
-extends Button
+extends TextureButton
 
 @export var plant: Global.PlantType
 @export var plant_icon: Texture2D
@@ -15,3 +15,4 @@ func _on_pressed() -> void:
 	#TODO: update with signal for optimization
 	Global.current_action = Global.ActionSelected.PLANT
 	Global.plant_selected = this_plant
+	print("clicked")

@@ -1,14 +1,115 @@
 [gd_scene format=3 uid="uid://chf7gpp186pvy"]
 
+[ext_resource type="Script" uid="uid://bweam80nbu54" path="res://scripts/game.gd" id="1_p57ef"]
 [ext_resource type="PackedScene" uid="uid://ddbokblkdd4g3" path="res://scenes/plant.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://ddghdvuwlpemp" path="res://scenes/set_action_button.tscn" id="2_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://bt21slqu2aht" path="res://assets/images/watering_can.png" id="3_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://dkx8cw3snxa7r" path="res://scenes/set_current_crop.tscn" id="4_iywne"]
+[ext_resource type="Texture2D" uid="uid://bcyherk5ylsf1" path="res://assets/images/carrot.png" id="5_p57ef"]
+[ext_resource type="Texture2D" uid="uid://c7crjhhvva08h" path="res://assets/images/right_bg.png" id="7_u5sy4"]
 
 [node name="Game" type="Node2D" unique_id=354812565]
-
-[node name="PlatBox" parent="." unique_id=1040617992 instance=ExtResource("1_uwrxv")]
-position = Vector2(24, 8)
-
-[node name="PlatBox2" parent="." unique_id=187068255 instance=ExtResource("1_uwrxv")]
-position = Vector2(8, 8)
+script = ExtResource("1_p57ef")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=287829561]
 zoom = Vector2(4, 4)
+
+[node name="UI" type="Control" parent="." unique_id=341475943]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Carrot" parent="UI" unique_id=713265813 instance=ExtResource("4_iywne")]
+layout_mode = 0
+offset_left = 128.0
+offset_top = -64.0
+offset_right = 144.0
+offset_bottom = -48.0
+plant = 1
+plant_icon = ExtResource("5_p57ef")
+
+[node name="Money" type="Control" parent="UI" unique_id=483263202]
+anchors_preset = 0
+offset_left = -144.0
+offset_top = 64.0
+offset_right = -96.0
+offset_bottom = 80.0
+
+[node name="Panel" type="Panel" parent="UI/Money" unique_id=1670465939]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/Money" unique_id=887112759]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 16.0
+theme_override_font_sizes/font_size = 10
+text = "Money"
+
+[node name="Actions" type="Control" parent="UI/Money" unique_id=708970431]
+anchors_preset = 0
+offset_left = 16.0
+offset_top = -144.0
+offset_right = 80.0
+offset_bottom = -128.0
+
+[node name="Water" parent="UI/Money/Actions" unique_id=1572331424 instance=ExtResource("2_lnu2h")]
+layout_mode = 1
+offset_right = 16.0
+offset_bottom = 16.0
+action = 1
+action_icon = ExtResource("3_lbhrr")
+
+[node name="Sell" parent="UI/Money/Actions" unique_id=612405766 instance=ExtResource("2_lnu2h")]
+layout_mode = 1
+offset_left = 16.000002
+offset_right = 32.0
+offset_bottom = 16.0
+action = 3
+action_icon = ExtResource("3_lbhrr")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=132177400]
+layer = -1
+visible = false
+
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=212339503]
+z_index = -5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+texture = ExtResource("7_u5sy4")
+stretch_mode = 1
+
+[node name="Plant" type="Node2D" parent="." unique_id=1316018552]
+
+[node name="PlantBox" parent="Plant" unique_id=1040617992 instance=ExtResource("1_uwrxv")]
+position = Vector2(24, 8)
+
+[node name="PlantBox2" parent="Plant" unique_id=187068255 instance=ExtResource("1_uwrxv")]
+position = Vector2(8, 8)
+
+[node name="PlantBox3" parent="Plant" unique_id=615574232 instance=ExtResource("1_uwrxv")]
+position = Vector2(24, 24)
+
+[node name="PlantBox4" parent="Plant" unique_id=1924483193 instance=ExtResource("1_uwrxv")]
+position = Vector2(8, 24)
+
+[node name="PlantBox5" parent="Plant" unique_id=2052875674 instance=ExtResource("1_uwrxv")]
+position = Vector2(56, 8)
+
+[node name="PlantBox6" parent="Plant" unique_id=216704449 instance=ExtResource("1_uwrxv")]
+position = Vector2(40, 8)
+
+[node name="PlantBox7" parent="Plant" unique_id=1201614982 instance=ExtResource("1_uwrxv")]
+position = Vector2(56, 24)
+
+[node name="PlantBox8" parent="Plant" unique_id=1726875047 instance=ExtResource("1_uwrxv")]
+position = Vector2(40, 24)

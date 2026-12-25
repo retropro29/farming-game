@@ -92,7 +92,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1ptfn"]
 size = Vector2(16, 16)
 
-[node name="PlatBox" type="Area2D" unique_id=1040617992]
+[node name="PlantBox" type="Area2D" unique_id=1040617992]
 script = ExtResource("1_8h1wh")
 
 [node name="DirtState" type="AnimatedSprite2D" parent="." unique_id=1037208072]
@@ -109,3 +109,4 @@ shape = SubResource("RectangleShape2D_1ptfn")
 one_shot = true
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="timeout" from="PlantTimer" to="." method="_on_plant_timer_timeout"]
