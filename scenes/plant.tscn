@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://ddbokblkdd4g3"]
+
+[ext_resource type="Script" uid="uid://cjorck2nq8sre" path="res://scripts/plant.gd" id="1_8h1wh"]
+[ext_resource type="Texture2D" uid="uid://cs2vw461syo5d" path="res://assets/images/dry_dirt-block-pixilart.png" id="2_gv2md"]
+[ext_resource type="Texture2D" uid="uid://bpn3vk8na40pe" path="res://assets/images/watered-dirt-block-pixilart.png" id="3_q2yca"]
+[ext_resource type="Texture2D" uid="uid://c0fufuqoh1pxa" path="res://assets/images/blueberry_stage_1.png" id="4_ddi4x"]
+[ext_resource type="Texture2D" uid="uid://pd3ga26bolts" path="res://assets/images/blueberry_stage_2.png" id="5_wcta3"]
+[ext_resource type="Texture2D" uid="uid://jkq4v56w1hjg" path="res://assets/images/blueberry_stage_3.png" id="6_yyb1w"]
+[ext_resource type="Texture2D" uid="uid://b52f02nyfd8g" path="res://assets/images/carrot_stage_1.png" id="7_th8to"]
+[ext_resource type="Texture2D" uid="uid://yuvmss3qncpr" path="res://assets/images/carrot_stage_2.png" id="8_gub6o"]
+[ext_resource type="Texture2D" uid="uid://cjvc4yfpjjjvi" path="res://assets/images/carrot_stage_3.png" id="9_dqh60"]
+[ext_resource type="Texture2D" uid="uid://qls4c08c3lk2" path="res://assets/images/pumpkin_stage_1.png" id="10_cqgiv"]
+[ext_resource type="Texture2D" uid="uid://d4mqmnxn3lehr" path="res://assets/images/pumpkin_stage_2.png" id="11_1qvl8"]
+[ext_resource type="Texture2D" uid="uid://cd4sjtyniprbu" path="res://assets/images/pumpkin.png" id="12_4w2gn"]
+[ext_resource type="Texture2D" uid="uid://cdne6pxm480q4" path="res://assets/images/strawberry_stage_1.png" id="13_svqrt"]
+[ext_resource type="Texture2D" uid="uid://bcoofa0ofdleg" path="res://assets/images/strawberry_stage_2.png" id="14_7yrwi"]
+[ext_resource type="Texture2D" uid="uid://c2jre342ittrt" path="res://assets/images/strawberry_stage_3.png" id="15_4py06"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uwrxv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gv2md")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_q2yca")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8cj0n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ddi4x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wcta3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_yyb1w")
+}],
+"loop": 1,
+"name": &"blueberry",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_th8to")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gub6o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_dqh60")
+}],
+"loop": 1,
+"name": &"carrot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_cqgiv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_1qvl8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_4w2gn")
+}],
+"loop": 1,
+"name": &"pumpkin",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_svqrt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_7yrwi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_4py06")
+}],
+"loop": 1,
+"name": &"strawberry",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ptfn"]
+size = Vector2(16, 16)
+
+[node name="PlatBox" type="Area2D" unique_id=1040617992]
+script = ExtResource("1_8h1wh")
+
+[node name="DirtState" type="AnimatedSprite2D" parent="." unique_id=1037208072]
+sprite_frames = SubResource("SpriteFrames_uwrxv")
+
+[node name="Plant" type="AnimatedSprite2D" parent="." unique_id=1158197338]
+sprite_frames = SubResource("SpriteFrames_8cj0n")
+animation = &"strawberry"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1913358142]
+shape = SubResource("RectangleShape2D_1ptfn")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
