@@ -12,17 +12,3 @@ position = Vector2(8, 8)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=287829561]
 zoom = Vector2(4, 4)
-
-[node name="Timers" type="Node2D" parent="." unique_id=1831523242]
-
-[node name="Carrot" type="Timer" parent="Timers" unique_id=1942021532]
-one_shot = true
-
-[node name="Strawberry" type="Timer" parent="Timers" unique_id=1500998582]
-one_shot = true
-
-[node name="Blueberry" type="Timer" parent="Timers" unique_id=1901184347]
-one_shot = true
-
-[node name="Pumpkin" type="Timer" parent="Timers" unique_id=1621663820]
-one_shot = true

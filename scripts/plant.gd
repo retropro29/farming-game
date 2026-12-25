@@ -5,6 +5,8 @@ var is_watered
 var plot_empty
 
 var plant
+var grow_time
+var plant_frames
 
 
 # Called when the node enters the scene tree for the first time.
@@ -33,22 +35,46 @@ func _click_detection():
 
 
 func _clicked():
-	pass
+	match Global.current_action:
+		Global.ActionSelected.NONE:
+			print("no action selected")
+		Global.ActionSelected.WATER:
+			_water()
+		Global.ActionSelected.PLANT:
+			_plant()
+
+func _water():
+	is_watered = true
 
 func _plant():
 	if plot_empty:
 		match plant:
 			Global.PlantType.CARROT:
-				_plant_setup("carrot", $CarrotTimer, Global.CARROT_PRICE)
+				_plant_setup("carrot", 1, Global.PlantPrice.CARROT)
+			Global.PlantType.STRAWBERRY:
+				_plant_setup("strawberry", 1, Global.PlantPrice.STRAWBERRY)
+			Global.PlantType.BLUEBERRY:
+				_plant_setup("blueberry", 1, Global.PlantPrice.BLUEBERRY)
+			Global.PlantType.PUMPKIN:
+				_plant_setup("pumpkin", 1, Global.PlantPrice.PUMPKIN)
 
-func _plant_setup(animation_name: String, timer: Timer, cost: int):
-	plant_growing = true
-	plot_empty = false
-	$Plant.show()
-	timer.start()
-	$Plant.animation = animation_name
-	$Plant.frame = 0
+func _plant_setup(animation_name: String, time: float, cost: int):
+	if Global.money >= cost:
+		plant_growing = true
+		plot_empty = false
+		time = grow_time
+		$Plant.show()
+		$PlantTimer.start(grow_time)
+		$Plant.animation = animation_name
+		$Plant.frame = 0
+	else:
+		print("You do not have enough money")
 
-
-func _on_carrot_timeout() -> void:
-	pass # Replace with function body.
+func _on_plant_timer() -> void:
+	if $Plant.frame <= 1:
+		if is_watered:
+			$Plant.frame += 1
+			is_watered = false
+		$PlantTimer.start(grow_time)
+	if $Plant.frame == 2:
+		plant_growing = false

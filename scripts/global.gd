@@ -1,5 +1,7 @@
 extends Node
 
+var money
+
 enum PlantType {
 	NONE,
 	CARROT,
@@ -17,3 +19,14 @@ enum PlantPrice{
 	BLUEBERRY = 400,
 	PUMPKIN = 1000
 }
+
+
+
+enum ActionSelected{
+	NONE,
+	WATER,
+	SELL,
+	PLANT
+}
+
+var current_action = ActionSelected.NONE
