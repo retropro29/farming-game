@@ -41,6 +41,8 @@ func _clicked():
 			_water()
 		Global.ActionSelected.PLANT:
 			_plant()
+		Global.ActionSelected.SELL:
+			_sell()
 
 func _water():
 	is_watered = true
@@ -61,7 +63,7 @@ func _sell():
 	if plot_empty:
 		return
 	
-	var money_debuff = 0
+	var money_debuff = 1
 	
 	if not plant_growing:
 		
@@ -91,6 +93,7 @@ func _plant_setup(animation_name: String, time: float, cost: int):
 		$PlantTimer.start(grow_time)
 		$Plant.animation = animation_name
 		$Plant.frame = 0
+		Global.remove_money(cost)
 	else:
 		print("You do not have enough money")
 
